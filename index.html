@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculadora de tarifas de transporte</title>
+</head>
+<body>
+    <style>
+        body{
+            background-color: #f3f3f3;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+    <h1 style="color: black;">calculadora de tarifas de transporte</h1>
+    <h2 style="color: blue;"> bienvenidos a su lugar de confianza</h2>
+    <script>
+        let nombre = prompt("por favor ingrese su nombre:");
+        let clabus = parseInt(prompt("ingrese el tipo de transporte:\n1. bus urbano\n2. metro\n3. taxi\n4. intermunicipal"));
+        let condicion = prompt("ingrese su condicion:\n1. estudiante\n2. adulto mayor\n3. ninguna");
+        let tarifa = 0;
+        let transporte = "";
+
+        switch(clabus){
+            case 1:
+                transporte = "bus urbano";
+                tarifa = 2500;
+                document.body.style.color = "green";
+                break;
+            case 2:
+                transporte = "metro";
+                tarifa = 2800;
+                document.body.style.color = "blue";
+                break;
+            case 3:
+                transporte = "taxi";
+                tarifa = 5000;
+                document.body.style.color = "brown";
+                break;
+            case 4:
+                transporte = "intermunicipal";
+                tarifa = 10000;
+                document.body.style.color = "orange";
+                break;
+            default:
+                alert("el tipo de transporte no es valido");
+                break;
+        }
+        let descuento = 0;
+        if(condicion === "1"){
+            descuento = tarifa * 0.20;
+        } else if(condicion === "2"){
+            descuento = tarifa * 0.30;
+        } else if(condicion === "3"){
+            descuento = 0;
+        } else {
+            alert("la condicion ingresada no es registrada como descuento");
+        }
+        let total = tarifa - descuento;
+        document.write("nombre: " + nombre + "<br>");
+        document.write("tipo de transporte: " + transporte + "<br>");
+        document.write("descuento permitido: $" + descuento + "<br>");
+        document.write("<h3>el costo total de su pasaje es: $" + total + "</h3>");
+
+    </script>
+
+</body>
+</html>
